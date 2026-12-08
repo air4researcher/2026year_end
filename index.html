@@ -428,7 +428,7 @@ function setStep(i){
   document.querySelectorAll('.floor .zone').forEach(z => z.classList.toggle('hl', s.zones.includes(z.id)));
   $('#route').setAttribute('d', 'M' + s.route.map(p => p.join(',')).join(' L'));
   $('#pins').innerHTML = s.pins.map(([x,y,t]) => `<g class="pin"><circle cx="${x}" cy="${y}" r="${t.length > 1 ? 10 : 7}"/><text x="${x}" y="${y+.5}">${t}</text></g>`).join('');
-  const demoLines = (s.demos || []).map(n => DEMOS.find(d => d[0] === n)).map(d => `D${d[0]}  ${d[1]}  ${d[8]}`);
+  const demoLines = (s.demos || []).map(n => DEMOS.find(d => d[0] === n)).map(d => `${d[0]}  ${d[1]}  ${d[8]}`);
   const desc = [s.desc, ...(s.lines || []), ...demoLines].filter(Boolean).join('\n');
   $('#stepinfo').innerHTML = `<div class="k">${esc(s.label)}</div><div class="v">${esc(s.title)}</div><div class="d">${esc(desc)}</div>`;
 }
@@ -441,10 +441,10 @@ document.querySelectorAll('.floor .zone').forEach(z => z.addEventListener('click
 let boothTab = 'demo';
 function renderBooths(){
   const team = t => (t && t !== '-' && t !== '(빈칸)') ? esc(t) + ' · ' : '';
-  const demo = DEMOS.map(d => `<div class="booth"><div class="no">D${d[0]}</div>
+  const demo = DEMOS.map(d => `<div class="booth"><div class="no">${d[0]}</div>
     <div><div class="nm">${esc(d[8])}</div><div class="mt2">${team(d[7])}${esc(d[3])} (${esc(d[4])})</div>
     <div class="mt">${esc(d[1])} · ${esc(d[9])}<span class="tag">시연</span></div></div></div>`).join('');
-  const poster = POSTERS.map(p => `<div class="booth"><div class="no">P${p[0]}</div>
+  const poster = POSTERS.map(p => `<div class="booth"><div class="no">${p[0]}</div>
     <div><div class="nm">${esc(p[6])}</div><div class="mt2">${team(p[5])}${esc(p[1])} (${esc(p[2])})</div>
     <div class="mt">${esc(p[7])} · 상시<span class="tag">포스터</span></div></div></div>`).join('');
   $('#booths').innerHTML = boothTab === 'demo' ? demo : poster;
