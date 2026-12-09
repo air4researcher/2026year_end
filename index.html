@@ -129,6 +129,9 @@ svg.floor{display:block;width:100%;height:auto;font-family:var(--sans)}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;font:700 16px var(--sans);
   padding:15px;border-radius:14px;border:0;cursor:pointer}
 .btn.vote-go{background:var(--vote);color:#fff}
+.vrules{list-style:none;word-break:keep-all;padding:12px 14px;margin:0 0 14px;background:#fff8ec;border:1px solid rgba(184,135,58,.35);border-radius:12px;font-size:14px}
+.vrules li{margin:2px 0}
+.vrules b{color:var(--ink)}
 .vstate{text-align:center;font:700 16px var(--sans);padding:14px;border-radius:14px;background:#fff;border:1px dashed rgba(31,157,116,.45);color:var(--vote)}
 .vstate.off{color:var(--muted);border-color:var(--line)}
 .btn.gold{background:var(--navy);color:#fff}
@@ -263,10 +266,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 0 10px}
         <div><b id="vote-left">—</b><span>남은 시간</span></div>
       </div>
       <ol>
-        <li>제1·2회의실에서 시연과 포스터를 둘러봅니다.</li>
-        <li>가장 인상 깊은 기술 <b>2개</b>를 고릅니다.</li>
+        <li>동선에 따라 시연과 포스터를 둘러봅니다.</li>
+        <li>가장 인상 깊은 기술 <b>2개</b>를 고릅니다.<br>(1표당 시연 2점, 포스터 1점)</li>
         <li>별도로 안내하는 투표 링크로 들어가 투표합니다.</li>
       </ol>
+      <ul class="vrules">
+        <li>📱 <b>구글 계정</b>으로 <b>모바일에서만</b> 투표할 수 있습니다.<br><b>원내 Wi-Fi를 끄고</b> 접속하세요.</li>
+        <li>⏰ <b>투표 시간(09:50 ~ 11:15)</b> 안에만 투표할 수 있습니다.<br><b>11:15 마감</b>입니다.</li>
+      </ul>
       <div class="vstate" id="vote-state"></div>
       <p class="note" id="vote-note"></p>
     </div>
@@ -339,6 +346,7 @@ const POSTERS = [
   [16,'이상민','휴머노이드연구단',1,'박정민','-','A Task-Wise Analysis of Synchronous and Asynchronous LLM-Based Task Planning in Large-Scale Environments','제1·2회의실'],
   [17,'한상엽','휴머노이드연구단',1,'박정민','-','Zoom&Dive: Selecting Partially and Fully Occluded Targets with Gaze and Hand Gestures in Virtual Reality','제1·2회의실'],
   [18,'조원영','휴머노이드연구단',1,'김준식','-','Camera Pose Estimation using Intermediate VGGT Features','제1·2회의실'],
+  [19,'장남선','휴머노이드연구단',2,'황동현','PRIME Lab. Bionics Team','Epineurial lysis as a biological interface modification strategy for extraneural interfaces','제1·2회의실'],
 ];
 
 /* 동선 단계 — zones: 강조할 구역, route: 지도 좌표(0~400 x 0~300) */
@@ -349,7 +357,7 @@ const STEPS = [
     demos:[1,2], zones:['z-hall'], route:[[139,150],[180,160]], pins:[[190,165,'1']] },
   { label:'② 큐브1', title:'큐브1', desc:'',
     demos:[3], zones:['z-cube1'], route:[[190,165],[188,230]], pins:[[188,250,'2']] },
-  { label:'③ 제1·2회의실', title:'제1·2회의실', desc:'포스터 6건은 이곳에 상시 전시됩니다.',
+  { label:'③ 제1·2회의실', title:'제1·2회의실', desc:'포스터 7건은 이곳에 상시 전시됩니다.',
     demos:[4,5,6,7], zones:['z-r12'], route:[[188,236],[188,186],[270,186],[285,200]], pins:[[292,252,'3']] },
   { label:'④ 로보테리아', title:'로보테리아', desc:'',
     demos:[8,9], zones:['z-robo'], route:[[285,200],[285,186],[338,186],[338,140],[328,135]], pins:[[312,150,'4']] },
